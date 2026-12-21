@@ -38,7 +38,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def _print_summary(summary: dict, output_path: Path, run_id: str, duration: float, exception_count: int) -> None:
     print()
-    print(f"Run {run_id} finished in {duration:.1f}s")
+    print(f"Run {run_id} finished in {duration:.2f}s")
     print(f"Output: {output_path}")
     print()
     print(f"{'Action':<24}{'Claims':>8}{'Billed':>14}{'Open balance':>16}")
