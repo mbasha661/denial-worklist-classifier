@@ -1,0 +1,87 @@
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Denial worklist classifier starting
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Run ID: DWC-20261221-095734-f91f
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Input export: /workspace/denial-worklist-classifier/data/input/denial_export.xlsx
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Rules file: /workspace/denial-worklist-classifier/config/rules.yaml
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Output: /workspace/denial-worklist-classifier/data/output/denial_action_worklist.xlsx
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Rules loaded: version 4, 20 CARC codes, 4 payer override sets, aging at 90 days, high value from 5,000.00
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Rows in export: 60, rows in this run: 60
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10025] human_review | P1 | Coding review | due 2027-01-10 | rule payer_overrides.Bluepine Assurance.CO-197
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10030] human_review | P2 | Coding review | due 2027-01-10 | rule carc_rules.CO-97
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10043] appeal | P1 | Appeal queue | due 2027-02-19 | rule carc_rules.CO-50
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10008] resubmit | P1 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-16
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10026] appeal | P1 | Appeal queue | due 2027-01-20 | rule carc_rules.CO-197
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10002] resubmit | P1 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-16
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10004] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-16
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10028] appeal | P2 | Appeal queue | due 2027-01-10 | rule payer_overrides.Summit Care Network.CO-97
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10036] human_review | P2 | Coding review | due 2027-01-10 | rule carc_rules.CO-18
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10024] appeal | P1 | Appeal queue | due 2027-01-20 | rule carc_rules.CO-197
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10021] human_review | P2 | Coding review | due 2027-01-05 | rule payer_overrides.Northwind Health Plan.CO-45
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10031] appeal | P1 | Appeal queue | due 2027-01-05 | rule carc_rules.CO-29
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10027] appeal | P2 | Appeal queue | due 2027-01-10 | rule payer_overrides.Summit Care Network.CO-97
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10052] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-4
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10020] human_review | P4 | Coding review | due 2027-01-05 | rule carc_rules.CO-45
+09:57:34 | ERROR   | DWC-20261221-095734-f91f | [(no claim id)] not classified, claim ID is blank
+09:57:34 | WARNING | DWC-20261221-095734-f91f | [CLM-2026-10053] unknown_carc, routed to human review (human_review, P2)
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10022] appeal | P1 | Appeal queue | due 2027-01-20 | rule carc_rules.CO-197
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10044] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-109
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10003] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-16
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10011] patient_responsibility | P4 | Patient billing | due 2027-01-20 | rule carc_rules.PR-1
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10017] human_review | P3 | Coding review | due 2027-01-05 | rule payer_overrides.Northwind Health Plan.CO-45
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10039] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-11
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10016] human_review | P4 | Coding review | due 2027-01-05 | rule carc_rules.CO-45
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10012] patient_responsibility | P3 | Patient billing | due 2027-01-20 | rule carc_rules.PR-1
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10018] human_review | P3 | Coding review | due 2027-01-05 | rule payer_overrides.Northwind Health Plan.CO-45
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10045] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-109
+09:57:34 | WARNING | DWC-20261221-095734-f91f | [CLM-2026-10056] missing_carc, routed to human review (human_review, P2)
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10032] appeal | P1 | Appeal queue | due 2027-01-05 | rule carc_rules.CO-29
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10006] resubmit | P1 | Resubmit queue | due 2027-01-05 | rule payer_overrides.Bluepine Assurance.CO-16
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10040] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-11
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10037] human_review | P2 | Coding review | due 2027-01-10 | rule carc_rules.CO-18
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10010] patient_responsibility | P4 | Patient billing | due 2027-01-20 | rule carc_rules.PR-1
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10048] patient_responsibility | P4 | Patient billing | due 2027-01-20 | rule carc_rules.PR-96
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10009] patient_responsibility | P3 | Patient billing | due 2027-01-20 | rule carc_rules.PR-1
+09:57:34 | WARNING | DWC-20261221-095734-f91f | [CLM-2026-10054] unknown_carc, routed to human review (human_review, P1)
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10051] appeal | P2 | Appeal queue | due 2027-02-04 | rule carc_rules.CO-151
+09:57:34 | WARNING | DWC-20261221-095734-f91f | [CLM-2026-10055] unknown_carc, routed to human review (human_review, P2)
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10001] resubmit | P1 | Resubmit queue | due 2027-01-05 | rule payer_overrides.Bluepine Assurance.CO-16
+09:57:34 | ERROR   | DWC-20261221-095734-f91f | [(no claim id)] not classified, claim ID is blank
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10015] patient_responsibility | P4 | Patient billing | due 2027-01-20 | rule carc_rules.PR-1
+09:57:34 | ERROR   | DWC-20261221-095734-f91f | [CLM-2026-10060] not classified, date of service not readable: '13/45/2026'
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10046] patient_responsibility | P2 | Patient billing | due 2027-01-20 | rule carc_rules.CO-27
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10038] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-11
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10033] appeal | P1 | Appeal queue | due 2027-01-05 | rule carc_rules.CO-29
+09:57:34 | WARNING | DWC-20261221-095734-f91f | [CLM-2026-10057] missing_carc, routed to human review (human_review, P2)
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10023] appeal | P1 | Appeal queue | due 2027-01-20 | rule carc_rules.CO-197
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10047] patient_responsibility | P2 | Patient billing | due 2027-01-20 | rule carc_rules.CO-27
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10049] patient_responsibility | P4 | Patient billing | due 2027-01-20 | rule carc_rules.PR-96
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10013] human_review | P3 | Coding review | due 2027-01-20 | rule payer_overrides.MediCore Health.PR-1
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10005] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-16
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10042] appeal | P1 | Appeal queue | due 2027-02-19 | rule carc_rules.CO-50
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10034] appeal | P1 | Appeal queue | due 2027-01-10 | rule payer_overrides.Northwind Health Plan.CO-29
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10050] appeal | P2 | Appeal queue | due 2027-02-04 | rule carc_rules.CO-151
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10029] appeal | P2 | Appeal queue | due 2027-01-10 | rule payer_overrides.Summit Care Network.CO-97
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10014] patient_responsibility | P3 | Patient billing | due 2027-01-20 | rule carc_rules.PR-1
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10019] human_review | P3 | Coding review | due 2027-01-05 | rule payer_overrides.Northwind Health Plan.CO-45
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10041] appeal | P1 | Appeal queue | due 2027-02-19 | rule carc_rules.CO-50
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10007] resubmit | P2 | Resubmit queue | due 2027-01-20 | rule carc_rules.CO-16
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [CLM-2026-10035] human_review | P2 | Coding review | due 2027-01-10 | rule carc_rules.CO-18
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Run summary: 57 classified, 8 exceptions, 10 escalated, Resubmit 14, Appeal 16, Patient responsibility 10, Human review 17, open balance 158,375.98
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Output written: /workspace/denial-worklist-classifier/data/output/denial_action_worklist.xlsx
+09:57:34 | INFO    | DWC-20261221-095734-f91f | [-] Log files: /workspace/denial-worklist-classifier/logs/DWC-20261221-095734-f91f.log, /workspace/denial-worklist-classifier/logs/DWC-20261221-095734-f91f.jsonl
+
+Run DWC-20261221-095734-f91f finished in 0.0s
+Output: /workspace/denial-worklist-classifier/data/output/denial_action_worklist.xlsx
+
+Action                    Claims        Billed    Open balance
+--------------------------------------------------------------
+Resubmit                      14     43,550.50       37,276.47
+Appeal                        16     52,480.00       45,016.66
+Patient responsibility        10     29,500.00       14,613.40
+Human review                  17     71,885.50       61,469.45
+--------------------------------------------------------------
+Total classified              57    197,416.00      158,375.98
+
+By priority: P1 17, P2 26, P3 7, P4 7
+Priority escalated by aging or value: 10
+Sent to exceptions: 8
+

@@ -1,0 +1,199 @@
+# Payer denial rules for the denial worklist classifier.
+# Edit this file to change an action, a priority, a deadline or a reason.
+# No code change is needed: the engine reads this file on every run.
+#
+# priority: P1 = act today, P2 = this week, P3 = routine, P4 = low / confirm write-off
+# action:   resubmit | appeal | patient_responsibility | human_review
+
+version: 4
+updated: 2026-12-21
+owner: AR operations
+
+defaults:
+  priorities: [P1, P2, P3, P4]
+  action_buckets:
+    resubmit: Resubmit queue
+    appeal: Appeal queue
+    patient_responsibility: Patient billing
+    human_review: Coding review
+  action_deadline_days:
+    resubmit: 30
+    appeal: 45
+    patient_responsibility: 30
+    human_review: 10
+
+# One entry per CARC. deadline_days overrides the action default.
+carc_rules:
+  CO-16:
+    action: resubmit
+    priority: P2
+    deadline_days: 30
+    reason: "Claim is missing information or has a billing error. Correct the claim and resubmit as a corrected claim."
+  CO-18:
+    action: human_review
+    priority: P2
+    deadline_days: 20
+    reason: "Exact duplicate claim or service. Confirm the duplicate and void it, or appeal if the original was never paid."
+  CO-29:
+    action: appeal
+    priority: P1
+    deadline_days: 15
+    reason: "The payer's filing limit has expired. Appeal with proof of timely submission."
+  CO-45:
+    action: human_review
+    priority: P4
+    deadline_days: 15
+    reason: "Charge exceeds the fee schedule. This is a contractual adjustment; confirm the write-off and do not bill the patient."
+  CO-97:
+    action: human_review
+    priority: P3
+    deadline_days: 20
+    reason: "Service is bundled into another service already adjudicated. Coding review: check whether a modifier supports separate billing, then appeal if it does."
+  CO-197:
+    action: appeal
+    priority: P1
+    deadline_days: 30
+    reason: "No precertification or authorization on file. Request a retro authorization, then appeal with the authorization number."
+  CO-11:
+    action: resubmit
+    priority: P2
+    deadline_days: 30
+    reason: "Diagnosis is inconsistent with the procedure billed. Correct the diagnosis and resubmit."
+  CO-50:
+    action: appeal
+    priority: P1
+    deadline_days: 60
+    reason: "Service was not deemed a medical necessity. Appeal with clinical notes and the order."
+  CO-109:
+    action: resubmit
+    priority: P2
+    deadline_days: 30
+    reason: "Claim is not covered by this payer. Check eligibility and resubmit to the correct payer."
+  CO-27:
+    action: patient_responsibility
+    priority: P2
+    deadline_days: 30
+    reason: "Coverage ended before the date of service. Verify other coverage, then bill the patient if there is none."
+  PR-1:
+    action: patient_responsibility
+    priority: P4
+    deadline_days: 30
+    reason: "Deductible amount. Bill the patient; no payer action needed."
+  PR-96:
+    action: patient_responsibility
+    priority: P4
+    deadline_days: 30
+    reason: "Charge is non-covered under the plan. Bill the patient per the benefit letter."
+  PR-204:
+    action: patient_responsibility
+    priority: P4
+    deadline_days: 30
+    reason: "Service is not covered under this plan. Bill the patient per the benefit letter."
+  CO-22:
+    action: human_review
+    priority: P2
+    deadline_days: 20
+    reason: "Another payer may be responsible. Check the coordination of benefits order before resubmitting."
+  CO-151:
+    action: appeal
+    priority: P2
+    deadline_days: 45
+    reason: "Payer paid fewer units than billed. Appeal with documentation supporting the units."
+  CO-4:
+    action: resubmit
+    priority: P2
+    deadline_days: 30
+    reason: "Procedure code is inconsistent with the modifier used. Correct the modifier and resubmit."
+  CO-181:
+    action: resubmit
+    priority: P2
+    deadline_days: 30
+    reason: "Procedure code is invalid for this payer on this date of service. Correct the code and resubmit."
+  CO-119:
+    action: patient_responsibility
+    priority: P3
+    deadline_days: 30
+    reason: "Benefit maximum for the period has been reached. Bill the patient for the balance."
+  CO-23:
+    action: appeal
+    priority: P2
+    deadline_days: 45
+    reason: "Payer says the information does not support this many services. Appeal with the notes supporting the units."
+  CO-6:
+    action: resubmit
+    priority: P2
+    deadline_days: 30
+    reason: "Procedure or revenue code is inconsistent with the patient's age. Correct the code and resubmit."
+
+# RARC codes do not change the action; they add the payer's own wording to the reason.
+rarc_notes:
+  N130: "Payer note N130: consult with the payer before resubmitting."
+  N522: "Payer note N522: duplicate of a claim processed in the same batch."
+  M127: "Payer note M127: missing patient authorization on file."
+  N30: "Payer note N30: patient is covered by a different payer for this service."
+  MA130: "Payer note MA130: claim rejected, correct it and resubmit."
+  N265: "Payer note N265: ordering provider NPI is missing or incomplete."
+  N657: "Payer note N657: this should be billed with the appropriate code for the service."
+  N702: "Payer note N702: payment adjusted because the code billed is non-covered for this service."
+  N179: "Payer note N179: missing or invalid NPI for the billing provider."
+
+# A payer can interpret a national code differently. An override replaces only the
+# fields it names; everything else still comes from carc_rules.
+payer_overrides:
+  Bluepine Assurance:
+    CO-197:
+      action: human_review
+      priority: P1
+      deadline_days: 20
+      reason: "Bluepine requires the authorization request through their provider portal before an appeal is accepted. Submit the retro auth request, then appeal."
+    CO-16:
+      deadline_days: 15
+  Northwind Health Plan:
+    CO-29:
+      deadline_days: 20
+      reason: "Northwind's timely filing limit is 90 days from date of service. Appeal with the clearinghouse acceptance report."
+    CO-45:
+      priority: P3
+  MediCore Health:
+    PR-1:
+      action: human_review
+      priority: P3
+      reason: "MediCore deductible accumulators are often stale. Verify the accumulator before billing the patient."
+  Summit Care Network:
+    CO-97:
+      action: appeal
+      priority: P2
+      reason: "Summit pays separately when modifier 59 is supported. Appeal with the operative note."
+
+# Aging: the older the denial, the less time is left to appeal.
+aging:
+  escalate_after_days: 90
+  escalate_by: 1
+  critical_after_days: 120
+  critical_priority: P1
+  notes:
+    escalated: "Aged {days} days since denial, priority escalated."
+    critical: "Aged {days} days since denial, appeal filing window at risk, send to the AR lead."
+    missing: "Days since denial is missing on the row, aging rule not applied."
+
+# Money: a large open balance is worth more attention than a small one.
+amounts:
+  high_value_threshold: 5000
+  escalate_by: 1
+  escalate_from: [P3, P4]
+  note: "High value open balance of {amount} dollars, priority escalated."
+
+# Anything the rule table cannot answer goes to a person, never to a guess.
+unclassified:
+  missing_code:
+    action: human_review
+    priority: P2
+    deadline_days: 10
+    reason: "No CARC on the row, so the denial cannot be classified. Route to review and get the code from the payer."
+    exception_flag: missing_carc
+  unknown_code:
+    action: human_review
+    priority: P2
+    deadline_days: 10
+    reason: "CARC {code} is not in the rule table. Route to review rather than guess an action."
+    exception_flag: unknown_carc

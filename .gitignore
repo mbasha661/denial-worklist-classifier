@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# run output, regenerated on every run
+logs/*.log
+logs/*.jsonl
+data/output/*.xlsx
+~$*.xlsx

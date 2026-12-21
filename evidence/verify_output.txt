@@ -1,0 +1,12 @@
+Export  : data/input/denial_export.xlsx (60 rows)
+Worklist: data/output/denial_action_worklist.xlsx (57 action rows, 8 exceptions)
+
+PASS  every claim in the export is on the worklist or the exceptions sheet (0 missing)
+PASS  no claim appears twice on the worklist (0 duplicated)
+PASS  every action row has action, reason, priority, deadline and bucket (0 incomplete)
+PASS  every unknown-code row is also on the exceptions sheet (0 missing)
+PASS  summary claim counts equal the worklist rows
+PASS  summary dollars equal the worklist open balances
+PASS  summary total 158375.98 equals the worklist total 158375.98
+
+7 of 7 checks passed
